@@ -96,6 +96,25 @@ export class Board {
     return dedup(validMoves);
   }
 
+  isValidMove(player, row, col) {
+    if (player !== one && player !== two) {
+      throw new RangeError(`illegal player ${player}`);
+    }
+    if (typeof row != "number" || typeof col != "number") {
+      throw new TypeError("row and col must be numbers");
+    }
+    if (row < 0 || row >= dimension || col < 0 || col >= dimension) {
+      throw new RangeError(`move [${row}/${col}] is out of bounds`);
+    }
+    const validMoves = this.validMoves(player);
+    for (const move of validMoves) {
+      if (move[0] === row && move[1] === col) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   play(row, col, player) {
     if (player !== one && player !== two) {
       throw new RangeError(`illegal player ${player}`);
